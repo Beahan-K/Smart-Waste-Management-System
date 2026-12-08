@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision support · SmartWaste AI</title>
+<meta name="description" content="SmartWaste AI: report waste problems, track complaints and support decisions for cleaner communities.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/css/theme.css">
+</head>
+<body data-shell>
+<main id="page" class="page">
+<div class="page-head"><div><h1>Decision support</h1><p class="muted">Answers generated from the current database, to help prioritise the next actions.</p></div></div>
+<div id="content"><div class="skeleton" style="height:22px;margin:12px 0"></div><div class="skeleton" style="height:22px;margin:12px 0"></div><div class="skeleton" style="height:22px;margin:12px 0"></div><div class="skeleton" style="height:22px;margin:12px 0"></div><div class="skeleton" style="height:22px;margin:12px 0"></div><div class="skeleton" style="height:22px;margin:12px 0"></div><div class="skeleton" style="height:22px;margin:12px 0"></div><div class="skeleton" style="height:22px;margin:12px 0"></div></div>
+</main>
+<noscript><p style="padding:24px">This website needs JavaScript to work. Please enable it and reload the page.</p></noscript>
+<script src="/js/app.js"></script>
+<script>
+App.mountShell({ role: 'ADMIN', active: 'decision', title: 'Decision support' }).then(function (me) {
+  if (!me) return;
+  App.get('/api/analytics/decision-support').then(render).catch(function (err) { App.toast(err.message, 'error'); });
+  function render(d) {
+    const areasHtml = d.topAreas.length ? d.topAreas.map(function (a) { return '<li>' + App.esc(a.label) + ' — <strong>' + a.count + '</strong> complaints</li>'; }).join('') : '<li class="muted">Not enough data available.</li>';
+    const repeatedHtml = d.repeatedAreas.length ? '<div class="table-wrap"><table><thead><tr><th>Area</th><th>Category</th><th>Complaints (30 days)</th></tr></thead><tbody>' +
+      d.repeatedAreas.map(function (r) { return '<tr><td>' + App.esc(r.area) + '</td><td>' + App.esc(App.categoryLabel(r.category)) + '</td><td>' + r.count + '</td></tr>'; }).join('') + '</tbody></table></div>'
+      : App.emptyState('No repeated problem areas', 'No area/category pair has been reported twice in the last 30 days.');
+    const risingHtml = d.risingCategories.length ? d.risingCategories.map(function (r) {
+      return '<li>' + App.esc(App.categoryLabel(r.category)) + ' — <strong>' + r.recent + '</strong> in the last 30 days (was ' + r.previous + ' before that)</li>';
+    }).join('') : '<li class="muted">No waste category is currently rising.</li>';
+    App.$('#content').innerHTML =
+      '<div class="q-block card"><h2>Which areas have the highest number of complaints?</h2><ul class="plain-list">' + areasHtml + '</ul></div>' +
+      '<div class="q-block card"><h2>Which waste category is most common?</h2><p>' + (d.topCategory ? App.esc(App.categoryLabel(d.topCategory.label)) + ' — <strong>' + d.topCategory.count + '</strong> complaints in total.' : 'Not enough data available.') + '</p></div>' +
+      '<div class="q-block card"><h2>Which complaints require immediate attention?<span>Open, High or Critical priority</span></h2>' +
+      (d.needAttention.length ? App.complaintTable(d.needAttention, { admin: true }) : App.emptyState('None right now', 'No open High or Critical complaints.')) + '</div>' +
+      '<div class="q-block card"><h2>Which areas have repeated complaints?<span>Same area and category, last 30 days</span></h2>' + repeatedHtml + '</div>' +
+      '<div class="q-block card"><h2>Which complaints remain unresolved the longest?</h2>' +
+      (d.oldestUnresolved.length ? App.complaintTable(d.oldestUnresolved, { admin: true }) : App.emptyState('None right now', 'No open complaints.')) + '</div>' +
+      '<div class="q-block card"><h2>Which waste types are increasing over time?<span>Last 30 days vs the 30 days before</span></h2><ul class="plain-list">' + risingHtml + '</ul></div>';
+  }
+});
+</script>
+</body>
+</html>

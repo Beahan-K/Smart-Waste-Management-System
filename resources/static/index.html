@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smarter Waste Management · SmartWaste AI</title>
+<meta name="description" content="SmartWaste AI: report waste problems, track complaints and support decisions for cleaner communities.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<main id="page">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1><span>Smarter Waste Management.</span><span>Cleaner Communities.</span></h1>
+      <p class="lead">Report overflowing bins, illegal dumping and other waste problems in your area, follow each complaint until it is cleared, and give city staff the analysis they need to deal with the most urgent ones first.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/report">Report waste</a>
+        <a class="btn btn-secondary" href="/track">Track complaint</a>
+        <a class="btn btn-ghost" href="/login">Login</a>
+      </div>
+    </div>
+    <aside class="ticket" aria-label="Example complaint ticket">
+      <div class="tape" aria-hidden="true"></div>
+      <div class="ticket-body">
+        <div class="ticket-top"><span class="ticket-code">SWM-2026-00001</span><span class="badge st-IN_PROGRESS">In Progress</span></div>
+        <div class="sample">Sample complaint. An illustration, not real data.</div>
+        <h3>Overflowing bin near the market entrance</h3>
+        <ol class="timeline" aria-label="Example progress">
+          <li class="done"><span class="dot">✓</span><div class="name">Submitted</div></li>
+          <li class="done"><span class="dot">✓</span><div class="name">Under Review</div></li>
+          <li class="done"><span class="dot">✓</span><div class="name">Assigned</div></li>
+          <li class="current"><span class="dot">●</span><div class="name">In Progress</div></li>
+          <li class="pending"><span class="dot">○</span><div class="name">Resolved</div></li>
+        </ol>
+        <form class="ticket-track" id="hero-track">
+          <label for="hero-code">Track a real complaint</label>
+          <div class="row"><input id="hero-code" type="text" placeholder="SWM-2026-00001" autocomplete="off" aria-label="Complaint ID"><button class="btn btn-primary" type="submit">Track</button></div>
+        </form>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="live" aria-label="Live database statistics">
+  <div class="container" id="live"><span class="live-label">Live database statistics</span><span class="muted">Loading…</span></div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head"><h2>How it works</h2><p>From the first report to a closed complaint, every step is recorded so you always know where things stand.</p></div>
+    <ol class="steps">
+      <li><h3>Report</h3><p>Describe the problem, choose a category, add the location and an optional photo.</p></li>
+      <li><h3>Analysis</h3><p>The system suggests a category, priority, summary and next action.</p></li>
+      <li><h3>Review and assign</h3><p>Staff check the complaint and assign it to an officer.</p></li>
+      <li><h3>Work in progress</h3><p>You are notified as the status changes.</p></li>
+      <li><h3>Resolved</h3><p>The complaint closes with resolution notes and stays in your history.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="features" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head"><h2>Features</h2><p>Built for citizens who report problems and for the staff who resolve them.</p></div>
+    <div class="features">
+      <div class="feature"><h3>Photo evidence</h3><p>Attach a JPG or PNG. Every file is checked for type, size and content before it is stored.</p></div>
+      <div class="feature"><h3>Unique complaint IDs</h3><p>Each report gets an ID like SWM-2026-00001 that you can use to track it at any time.</p></div>
+      <div class="feature"><h3>Automatic triage</h3><p>Category, priority, a short summary and a suggested action are prepared for every complaint.</p></div>
+      <div class="feature"><h3>Staff workflow</h3><p>Assign officers, change status, add resolution notes and adjust priority. Every action is logged.</p></div>
+      <div class="feature"><h3>Analytics from real data</h3><p>Trends, category and area breakdowns and resolution times are calculated from the database.</p></div>
+      <div class="feature"><h3>Decision support</h3><p>See which areas have repeat complaints, which reports need attention now and which waste types are rising.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="ai">
+  <div class="container band-grid">
+    <div class="section-head" style="margin:0">
+      <h2>AI-powered management</h2>
+      <p>When an AI service is connected, each complaint is analysed by an AI model. When it is not, a transparent rule-based fallback runs instead, and every result is labelled with the source that produced it. The analysis advises. Staff decide.</p>
+    </div>
+    <div class="ai-sample">
+      <blockquote>There is a large amount of plastic waste dumped near the school gate.</blockquote>
+      <dl>
+        <dt>Category</dt><dd>Plastic Waste</dd>
+        <dt>Priority</dt><dd>Medium</dd>
+        <dt>Summary</dt><dd>There is a large amount of plastic waste dumped near the school gate.</dd>
+        <dt>Suggested action</dt><dd>Assign sanitation workers to collect and segregate the plastic waste and check for a repeat-dumping source.</dd>
+        <dt>Source</dt><dd>Rule-Based Fallback</dd>
+      </dl>
+      <div class="foot">Example of the fallback output, for illustration. Real results are stored with each complaint.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tracking">
+  <div class="container two-col">
+    <div class="section-head" style="margin:0">
+      <h2>Complaint tracking</h2>
+      <p>Enter a complaint ID to see its current status and a timeline of every change. Anyone with an ID can check progress. The description, street address and staff notes stay visible only to the person who reported the problem and to staff.</p>
+      <p style="margin-top:18px"><a class="btn btn-primary" href="/track">Track a complaint</a></p>
+    </div>
+    <div>
+      <h2 style="font-size:1.6rem">Environmental impact</h2>
+      <ul class="plain-list">
+        <li><strong>Cleaner public spaces</strong>Faster clearance of overflowing bins and dumped waste keeps streets, drains and water bodies cleaner.</li>
+        <li><strong>The right team for the right waste</strong>Medical, electronic and construction waste are flagged so they reach teams equipped to handle them.</li>
+        <li><strong>Fewer repeat problems</strong>Area and category patterns show where the same issue keeps coming back.</li>
+      </ul>
+      <p class="muted small" style="margin-top:14px">No impact figures are claimed here. Every number on this site comes from the live database.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head" style="margin:0"><h2>About the system</h2>
+      <p>SmartWaste AI is a Java, Spring Boot and MySQL web application built as a 2nd-year Computer Science mini project at Chennai Institute of Technology. It is a prototype for learning and demonstration.</p></div>
+  </div>
+</section>
+</main>
+
+<footer id="site-footer"></footer>
+<noscript><p style="padding:24px">This website needs JavaScript to work. Please enable it and reload the page.</p></noscript>
+<script src="/js/app.js"></script>
+<script>
+App.mountPublic();
+document.getElementById('hero-track').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const v = document.getElementById('hero-code').value.trim();
+  location.href = '/track' + (v ? '?code=' + encodeURIComponent(v) : '');
+});
+App.get('/api/public/stats').then(function (s) {
+  const box = document.getElementById('live');
+  const label = '<span class="live-label">Live database statistics</span>';
+  if (!s.total) {
+    box.innerHTML = label + '<span class="muted">No complaints have been reported yet. Be the first to report a problem.</span>';
+    return;
+  }
+  box.innerHTML = label +
+    '<span class="live-item"><strong>' + s.total + '</strong>complaints reported</span>' +
+    '<span class="live-item"><strong>' + s.resolved + '</strong>resolved</span>' +
+    '<span class="live-item"><strong>' + s.open + '</strong>still open</span>';
+}).catch(function () {
+  document.getElementById('live').innerHTML = '<span class="live-label">Live database statistics</span><span class="muted">Statistics are unavailable right now.</span>';
+});
+</script>
+</body>
+</html>

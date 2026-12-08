@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track complaint · SmartWaste AI</title>
+<meta name="description" content="SmartWaste AI: report waste problems, track complaints and support decisions for cleaner communities.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<main id="page" class="container" style="padding-top:40px;padding-bottom:72px;max-width:900px">
+  <h1>Track a complaint</h1>
+  <p class="muted">Enter the complaint ID you received after submitting, for example SWM-2026-00001.</p>
+  <form id="form" class="row" style="align-items:flex-start;margin-bottom:8px" novalidate>
+    <div class="field grow" style="margin:0"><label for="code" class="sr-only">Complaint ID</label>
+      <input id="code" name="code" type="text" placeholder="SWM-2026-00001" autocomplete="off" required></div>
+    <button class="btn btn-primary" type="submit">Track</button>
+  </form>
+  <div id="alert" class="alert alert-error hide" role="alert" style="margin-top:16px"></div>
+  <div id="result" style="margin-top:20px"></div>
+</main>
+<footer id="site-footer"></footer>
+<noscript><p style="padding:24px">This website needs JavaScript to work. Please enable it and reload the page.</p></noscript>
+<script src="/js/app.js"></script>
+<script>
+App.mountPublic();
+const form = App.$('#form'), alertBox = App.$('#alert'), result = App.$('#result');
+async function run(code) {
+  alertBox.classList.add('hide'); result.innerHTML = App.skeletonRows(3);
+  try {
+    const t = await App.get('/api/complaints/track/' + encodeURIComponent(code.trim()));
+    render(t);
+  } catch (err) {
+    result.innerHTML = '';
+    App.showAlert(alertBox, 'error', err.message);
+  }
+}
+function render(t) {
+  const d = t.detail;
+  let facts = '<dt>Category</dt><dd>' + App.esc(App.categoryLabel(t.category)) + '</dd>' +
+    '<dt>Area</dt><dd>' + App.esc(t.area) + '</dd>' +
+    '<dt>Priority</dt><dd>' + App.priorityPill(t.priority) + '</dd>' +
+    '<dt>Assigned officer</dt><dd>' + App.esc(t.assignedOfficer || 'Not assigned yet') + '</dd>' +
+    '<dt>Created</dt><dd>' + App.esc(App.fmtDateTime(t.createdAt)) + '</dd>' +
+    '<dt>Last updated</dt><dd>' + App.esc(App.fmtDateTime(t.updatedAt)) + '</dd>';
+  let extra = '';
+  if (t.fullAccess && d) {
+    facts = '<dt>Title</dt><dd>' + App.esc(d.title) + '</dd>' + facts +
+      '<dt>Location</dt><dd>' + App.esc(d.location) + '</dd>' +
+      '<dt>Date of incident</dt><dd>' + App.esc(App.fmtDate(d.incidentDate)) + '</dd>' +
+      '<dt>Description</dt><dd>' + App.esc(d.description) + '</dd>';
+    if (d.resolutionNotes) extra = '<h3 style="margin-top:18px">Resolution notes</h3><div class="notes">' + App.esc(d.resolutionNotes) + '</div>';
+  }
+  result.innerHTML =
+    '<div class="card"><div class="card-head"><div><h2 style="font-size:1.5rem">' + App.esc(t.complaintCode) + '</h2></div>' + App.statusBadge(t.status) + '</div>' +
+    '<dl class="facts">' + facts + '</dl>' + extra + '</div>' +
+    '<div class="card"><div class="card-head"><h2>Progress</h2></div>' + App.timelineHtml(t.timeline, t.status) + '</div>' +
+    (t.fullAccess ? '' : '<div class="alert alert-info" style="margin-top:20px">This is the public view. The description, street address and staff notes are shown only to the person who reported the complaint. <a href="/login?next=' + encodeURIComponent(location.pathname + location.search) + '">Log in</a> if this is your complaint.</div>');
+}
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  const v = form.code.value.trim();
+  if (!v) { App.showAlert(alertBox, 'error', 'Enter a complaint ID like SWM-2026-00001.'); return; }
+  history.replaceState(null, '', '/track?code=' + encodeURIComponent(v));
+  run(v);
+});
+if (App.param('code')) { form.code.value = App.param('code'); run(App.param('code')); }
+</script>
+</body>
+</html>

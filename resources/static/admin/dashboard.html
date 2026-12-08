@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin dashboard · SmartWaste AI</title>
+<meta name="description" content="SmartWaste AI: report waste problems, track complaints and support decisions for cleaner communities.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/css/theme.css">
+</head>
+<body data-shell>
+<main id="page" class="page">
+<div class="page-head"><div><h1>Admin dashboard</h1><p class="muted">Live figures from the database.</p></div>
+  <a class="btn btn-secondary" href="/api/reports/complaints.csv?type=all">Export all (CSV)</a></div>
+<div class="stat-grid" id="stats"></div>
+<div class="chart-grid">
+  <div class="card"><div class="card-head"><h2>Complaint trend (30 days)</h2></div><div id="trend"></div></div>
+  <div class="card"><div class="card-head"><h2>Category distribution</h2></div><div id="cat-donut"></div></div>
+</div>
+<div class="chart-grid">
+  <div class="card"><div class="card-head"><h2>Top areas</h2></div><div id="areas"></div></div>
+  <div class="card"><div class="card-head"><h2>Priority distribution</h2></div><div id="priorities"></div></div>
+</div>
+<div class="card"><div class="card-head"><h2>Recent complaints</h2><a href="/admin/complaints">View all</a></div><div id="recent"></div></div>
+</main>
+<noscript><p style="padding:24px">This website needs JavaScript to work. Please enable it and reload the page.</p></noscript>
+<script src="/js/app.js"></script>
+<script>
+App.mountShell({ role: 'ADMIN', active: 'dashboard', title: 'Dashboard' }).then(function (me) {
+  if (!me) return;
+  App.$('#stats').innerHTML = new Array(6).fill('<div class="card"><div class="skeleton" style="height:44px"></div></div>').join('');
+  App.get('/api/admin/dashboard').then(function (d) {
+    App.$('#stats').innerHTML =
+      '<a class="stat" href="/admin/complaints"><div class="num">' + d.total + '</div><div class="lbl">Total complaints</div></a>' +
+      '<a class="stat" href="/admin/complaints?status=SUBMITTED"><div class="num">' + d.pending + '</div><div class="lbl">Pending</div></a>' +
+      '<a class="stat" href="/admin/complaints?status=UNDER_REVIEW"><div class="num">' + d.underReview + '</div><div class="lbl">Under review</div></a>' +
+      '<a class="stat warn" href="/admin/complaints?status=IN_PROGRESS"><div class="num">' + d.inProgress + '</div><div class="lbl">In progress</div></a>' +
+      '<a class="stat" href="/admin/complaints?status=RESOLVED"><div class="num">' + d.resolved + '</div><div class="lbl">Resolved</div></a>' +
+      '<a class="stat crit" href="/admin/complaints?priority=CRITICAL"><div class="num">' + d.criticalOpen + '</div><div class="lbl">Critical (open)</div></a>';
+    App.lineChart(App.$('#trend'), d.trend, function (l) { return l.slice(5); });
+    App.donut(App.$('#cat-donut'), d.categories, App.categoryLabel, function () { return '#2f7d4f'; });
+    App.barList(App.$('#areas'), d.areas);
+    App.barList(App.$('#priorities'), d.priorities, { labelFn: function (l) { return App.PRIORITY_LABEL[l]; }, colorFn: function (l) { return App.PRIORITY_COLOR[l]; } });
+    App.$('#recent').innerHTML = d.recent.length ? App.complaintTable(d.recent, { admin: true }) : App.emptyState('No complaints yet', 'New reports will appear here.');
+  }).catch(function (err) { App.toast(err.message, 'error'); });
+});
+</script>
+</body>
+</html>
